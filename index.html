@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Bazar — Geography of India 3rd Sem | Unit 1 | ভারতের জনসংখ্যা</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Syne',sans-serif;background:#f0faf4;min-height:100vh;color:#1c2e24}
+.top-bar{background:#1a7a4a;padding:0.8rem 1.5rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.top-logo{font-size:1.1rem;font-weight:800;color:white}.top-logo span{color:#f9a825}
+.timer-box{background:rgba(255,255,255,0.15);border-radius:8px;padding:0.4rem 1rem;display:flex;align-items:center;gap:6px;font-size:1rem;font-weight:700;color:white}
+.timer-box.danger{background:#dc3545}
+.main{max-width:820px;margin:0 auto;padding:1.5rem 1rem}
+.hub-header{text-align:center;margin-bottom:2rem}
+.hub-header h1{font-family:'Tiro Bangla',serif;font-size:1.8rem;color:#1c2e24}
+.hub-header p{font-family:'Tiro Bangla',serif;font-size:0.95rem;color:#5a7a66;margin-top:0.3rem}
+.set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.set-card{background:white;border-radius:14px;padding:1.5rem;border:1.5px solid #c5dccb;transition:all 0.2s;cursor:pointer;color:#1c2e24;box-shadow:0 2px 8px rgba(26,122,74,0.06);position:relative}
+.set-card:hover{transform:translateY(-3px);border-color:#1a7a4a;box-shadow:0 6px 20px rgba(26,122,74,0.12)}
+.set-card .icon{font-size:2.2rem;margin-bottom:0.3rem}
+.set-card .set-num{font-weight:700;font-size:1.1rem;color:#1a7a4a}
+.set-card .set-title{font-family:'Tiro Bangla',serif;font-size:0.85rem;color:#5a7a66;margin:0.2rem 0 0.5rem}
+.set-card .set-meta{display:flex;gap:1rem;font-size:0.7rem;color:#5a7a66;flex-wrap:wrap}
+.set-card .set-meta span{background:#f0faf4;padding:0.15rem 0.6rem;border-radius:4px}
+.set-card .attempt-badge{position:absolute;top:10px;right:10px;background:#e8730a;color:white;font-size:0.65rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:12px}
+.set-card .attempt-badge.full{background:#dc3545}
+.quiz-info{background:white;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.2rem;border:1px solid #c5dccb;display:flex;gap:1rem;flex-wrap:wrap}
+.info-item{font-family:'Tiro Bangla',serif;font-size:0.85rem;color:#5a7a66}
+.info-item strong{color:#1a7a4a}
+.progress-wrap{background:#c5dccb;border-radius:4px;height:6px;margin-bottom:1.2rem;overflow:hidden}
+.progress-fill{height:100%;background:#1a7a4a;border-radius:4px;transition:width 0.3s}
+.q-card{background:white;border-radius:14px;padding:1.4rem;margin-bottom:1rem;border:1px solid #c5dccb;box-shadow:0 2px 10px rgba(26,122,74,0.06)}
+.q-num{font-size:0.75rem;font-weight:700;color:#e8730a;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.6rem}
+.q-text{font-family:'Tiro Bangla',serif;font-size:1rem;color:#1c2e24;line-height:1.7;margin-bottom:1.1rem}
+.opts{display:flex;flex-direction:column;gap:0.6rem}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:0.7rem 1rem;border:1.5px solid #c5dccb;border-radius:10px;cursor:pointer;transition:all 0.15s;background:white;text-align:left;width:100%;font-family:inherit}
+.opt:hover:not(.disabled){border-color:#1a7a4a;background:#f0faf4}
+.opt-circle{min-width:28px;height:28px;border-radius:50%;border:1.5px solid #c5dccb;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#5a7a66;flex-shrink:0;transition:all 0.15s}
+.opt-text{font-family:'Tiro Bangla',serif;font-size:0.92rem;color:#1c2e24;line-height:1.6;padding-top:2px}
+.opt.correct{border-color:#1a7a4a;background:#e8f7ef}
+.opt.correct .opt-circle{background:#1a7a4a;border-color:#1a7a4a;color:white}
+.opt.wrong{border-color:#dc3545;background:#fdf0f0}
+.opt.wrong .opt-circle{background:#dc3545;border-color:#dc3545;color:white}
+.opt.disabled{cursor:default}
+.explanation{background:#f0faf4;border-left:3px solid #1a7a4a;border-radius:0 8px 8px 0;padding:0.8rem 1rem;margin-top:0.8rem;display:none}
+.explanation.show{display:block}
+.explanation p{font-family:'Tiro Bangla',serif;font-size:0.88rem;color:#2c4035;line-height:1.7}
+.explanation strong{color:#1a7a4a}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:0.8rem}
+.score-show{font-family:'Tiro Bangla',serif;font-size:0.85rem;color:#5a7a66}
+.next-btn{background:#1a7a4a;color:white;border:none;padding:0.6rem 1.4rem;border-radius:8px;font-family:'Tiro Bangla',serif;font-size:0.9rem;cursor:pointer;transition:all 0.15s}
+.next-btn:hover{background:#2aad68}
+.next-btn:disabled{background:#c5dccb;cursor:default}
+.result-wrap{background:white;border-radius:14px;padding:2rem;text-align:center;border:1px solid #c5dccb;display:none}
+.result-wrap.show{display:block}
+.result-icon{font-size:3rem;margin-bottom:0.5rem}
+.result-score{font-size:3.5rem;font-weight:800;color:#1a7a4a}
+.result-total{font-size:1rem;color:#5a7a66;margin-bottom:0.5rem;font-family:'Tiro Bangla',serif}
+.result-grade{font-size:1.2rem;font-weight:600;color:#1c2e24;margin-bottom:1.5rem;font-family:'Tiro Bangla',serif}
+.result-bars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;margin-bottom:1.5rem}
+.result-bar{background:#f0faf4;border-radius:10px;padding:0.8rem;text-align:center}
+.rb-num{font-size:1.4rem;font-weight:800}
+.rb-label{font-family:'Tiro Bangla',serif;font-size:0.8rem;color:#5a7a66;margin-top:0.2rem}
+.retry-btn{background:#1a7a4a;color:white;border:none;padding:0.75rem 2rem;border-radius:8px;font-family:'Tiro Bangla',serif;font-size:1rem;cursor:pointer;margin-right:0.5rem}
+.retry-btn:disabled{background:#c5dccb;cursor:not-allowed}
+.review-btn{background:white;color:#1a7a4a;border:1.5px solid #1a7a4a;padding:0.75rem 2rem;border-radius:8px;font-family:'Tiro Bangla',serif;font-size:1rem;cursor:pointer}
+.back-btn{background:white;color:#5a7a66;border:1.5px solid #c5dccb;padding:0.75rem 2rem;border-radius:8px;font-family:'Tiro Bangla',serif;font-size:1rem;cursor:pointer;margin-top:0.6rem}
+.login-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999;display:none}
+.login-overlay.active{display:flex}
+.login-modal{background:white;border-radius:16px;padding:2.5rem;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.login-modal h2{font-family:'Tiro Bangla',serif;font-size:1.3rem;color:#1c2e24;text-align:center;margin-bottom:0.3rem}
+.login-modal p{font-family:'Tiro Bangla',serif;font-size:0.85rem;color:#5a7a66;text-align:center;margin-bottom:1.5rem}
+.login-modal label{font-size:0.8rem;font-weight:600;color:#1c2e24;display:block;margin-bottom:0.3rem}
+.login-modal input{width:100%;padding:0.7rem 1rem;border:1.5px solid #c5dccb;border-radius:8px;font-size:0.95rem;margin-bottom:1rem;font-family:'Tiro Bangla',serif}
+.login-modal input:focus{outline:none;border-color:#1a7a4a}
+.login-modal .login-btn{width:100%;background:#1a7a4a;color:white;border:none;padding:0.75rem;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Tiro Bangla',serif}
+.login-modal .login-btn:hover{background:#2aad68}
+.login-modal .login-btn:disabled{background:#c5dccb;cursor:not-allowed}
+.login-modal .error-msg{color:#dc3545;font-size:0.8rem;text-align:center;margin-top:0.5rem;font-family:'Tiro Bangla',serif;display:none}
+.login-modal .limit-info{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:0.6rem 1rem;margin-bottom:1rem;font-family:'Tiro Bangla',serif;font-size:0.8rem;color:#856404;display:none}
+.login-modal .set-name-display{background:#f0faf4;border-radius:8px;padding:0.5rem;text-align:center;margin-bottom:1rem;font-family:'Tiro Bangla',serif;font-size:0.9rem;color:#1a7a4a;font-weight:600}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-logo">Test <span>Bazar</span></div>
+  <div class="timer-box" id="timerBox">⏱ <span id="timerDisplay">10:00</span></div>
+</div>
+
+<div class="main">
+
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-modal">
+      <h2>🔐 লগইন করুন</h2>
+      <p>Test শুরু করতে আপনার ইউজারনেম ও পাসওয়ার্ড দিন</p>
+      <div class="set-name-display" id="loginSetName">📚 Set 1</div>
+      <div class="limit-info" id="limitInfo">⚠️ <span id="limitMsg"></span></div>
+      <label>ইউজারনেম</label>
+      <input type="text" id="loginUsername" placeholder="আপনার ইউজারনেম লিখুন">
+      <label>পাসওয়ার্ড</label>
+      <input type="password" id="loginPassword" placeholder="আপনার পাসওয়ার্ড লিখুন" onkeydown="if(event.key==='Enter') doLoginFromSet()">
+      <button class="login-btn" id="loginBtn" onclick="doLoginFromSet()">✅ লগইন করে Test শুরু করো</button>
+      <div class="error-msg" id="loginError">❌ ভুল ইউজারনেম বা পাসওয়ার্ড। আবার চেষ্টা করুন।</div>
+    </div>
+  </div>
+
+  <div id="hubPage">
+    <div class="hub-header">
+      <h1>📚 ভারতের ভূগোল — Unit 1: ভারতের জনসংখ্যা</h1>
+      <p>ভারতের জনসংখ্যা বণ্টন, ঘনত্ব, গঠন, জাতিগত বিন্যাস, সাক্ষরতা ও জনমিতির সূচক — নিচের সেটগুলো থেকে বেছে নিন। Test শুরু করতে সেটে ক্লিক করুন এবং লগইন করুন।</p>
+      <div id="hubUserInfo" style="font-family:'Tiro Bangla',serif;font-size:0.85rem;color:#5a7a66;margin-top:0.5rem;"></div>
+    </div>
+    <div class="set-grid" id="setGrid"></div>
+  </div>
+
+  <div id="testArea" class="hidden">
+    <div class="quiz-info">
+      <div class="info-item">🎓 <strong id="testSetName">ভারতের ভূগোল</strong> — Unit 1 | <span id="testSetLabel">Set 1</span></div>
+      <div class="info-item">📝 <span id="testTopic">ভারতের জনসংখ্যা</span></div>
+      <div class="info-item">🔄 <span id="attemptDisplay">Attempt: 0/10</span></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-card" id="qCard">
+      <div class="q-num" id="qNum">প্রশ্ন ১ / ১৫</div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="explanation" id="explanation"><p id="explanationText"></p></div>
+      <div class="nav-row">
+        <div class="score-show" id="scoreShow">সঠিক: ০ | ভুল: ০</div>
+        <button class="next-btn" id="nextBtn" onclick="nextQ()" disabled>পরবর্তী →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-wrap" id="resultWrap">
+    <div class="result-icon" id="resultIcon"></div>
+    <div class="result-score" id="finalScore"></div>
+    <div class="result-total">/ ১৫</div>
+    <div class="result-grade" id="resultGrade"></div>
+    <div class="result-bars">
+      <div class="result-bar"><div class="rb-num" id="rbCorrect" style="color:#1a7a4a"></div><div class="rb-label">সঠিক</div></div>
+      <div class="result-bar"><div class="rb-num" id="rbWrong" style="color:#dc3545"></div><div class="rb-label">ভুল</div></div>
+      <div class="result-bar"><div class="rb-num" id="rbPct" style="color:#e8730a"></div><div class="rb-label">স্কোর</div></div>
+    </div>
+    <div id="attemptInfo" style="font-family:'Tiro Bangla',serif;font-size:0.85rem;color:#5a7a66;margin-bottom:1rem;"></div>
+    <button class="retry-btn" id="retryBtn" onclick="retryQuiz()">আবার চেষ্টা করো</button>
+    <button class="review-btn" onclick="showReview()">উত্তর দেখো</button>
+    <br>
+    <button class="back-btn" onclick="goToHub()">← Hub এ ফিরে যাও</button>
+  </div>
+
+</div>
+
+<script>
+const MAX_ATTEMPTS = 10;
+const TOTAL_SETS = 4;
+const STORAGE_KEY = 'testbazar_attempts';
+
+// ============================================================
+//  ইউজার ডেটাবেস (attempts এখানে থাকবে না, localStorage থেকে আসবে)
+// ============================================================
+const userData = [
+  {username:"alfa_romeo", password:"ARx7P29m"},
+  {username:"santos", password:"St8Qv41L"},
+  {username:"falcon", password:"Fc3MZ92k"},
+  {username:"titan", password:"Ti6Rp84W"},
+  {username:"matrix", password:"Mx5Kd73N"},
+  {username:"phoenix", password:"Ph9Js28V"},
+  {username:"cobra", password:"Cb4Ln65X"},
+  {username:"shadow", password:"Sh7Wp19Q"},
+  {username:"rocket", password:"Rc2Ty86M"},
+  {username:"warrior", password:"Wr8Az34K"},
+  {username:"eagle", password:"Eg5Xq72P"},
+  {username:"thunder", password:"Th1Vk93R"},
+  {username:"dragon", password:"Dr6Hm48N"},
+  {username:"panther", password:"Pa9Nc25J"},
+  {username:"viking", password:"Vi4Qs87L"},
+  {username:"hunter", password:"Hu7Bp31X"},
+  {username:"legend", password:"Le2Mz64T"},
+  {username:"ranger", password:"Ra8Kd95W"},
+  {username:"knight", password:"Kn3Xp57Q"},
+  {username:"turbo", password:"Tu6Lv21N"},
+  {username:"alpha", password:"Ap9Rm83K"},
+  {username:"bravo", password:"Br5Yt42M"},
+  {username:"charlie", password:"Ch7Wq16P"},
+  {username:"delta", password:"De4Nk78X"},
+  {username:"echo", password:"Ec8Jp35V"},
+  {username:"foxtrot", password:"Fx2Lm94Q"},
+  {username:"gamma", password:"Ga6Xs27T"},
+  {username:"helix", password:"He1Vp85N"},
+  {username:"inferno", password:"In9Qk43L"},
+  {username:"jaguar", password:"Ja5Mz72W"},
+  {username:"karma", password:"Ka8Rp14X"},
+  {username:"laser", password:"La3Tn67Q"},
+  {username:"meteor", password:"Me7Wx29P"},
+  {username:"nova", password:"No4Kz86M"},
+  {username:"omega", password:"Om2Lp53V"},
+  {username:"pegasus", password:"Pe9Xq71N"},
+  {username:"quantum", password:"Qu5Vr38K"},
+  {username:"rebel", password:"Re8Mz24T"},
+  {username:"storm", password:"St1Kp97W"},
+  {username:"tornado", password:"To6Nx45Q"},
+  {username:"ultra", password:"Ul3Wp82M"},
+  {username:"vector", password:"Ve7Lq19X"},
+  {username:"wolf", password:"Wo4Rm63P"},
+  {username:"xenon", password:"Xe9Tk25N"},
+  {username:"yodha", password:"Yo2Vz78K"},
+  {username:"zeus", password:"Ze8Mp41Q"},
+  {username:"atlas", password:"At5Lx93W"},
+  {username:"blaze", password:"Bl1Qn67M"},
+  {username:"cyclone", password:"Cy7Rp34T"},
+  {username:"dynamo", password:"Dy4Wk82X"},
+  {username:"apollo", password:"Ap7Kx94Lm"},
+  {username:"archer", password:"Ar3Vp62Qn"},
+  {username:"asteroid", password:"As8Tm15Rw"},
+  {username:"bandit", password:"Ba5Qz71Kp"},
+  {username:"bison", password:"Bi9Ln34Xt"},
+  {username:"bullet", password:"Bu2Wr86Mv"},
+  {username:"canyon", password:"Ca6Xp29Qk"},
+  {username:"captain", password:"Cp1Mz75Ln"},
+  {username:"comet", password:"Co8Tk43Wp"},
+  {username:"cyclonex", password:"Cy4Vr92Km"},
+  {username:"diesel", password:"Di7Lp18Qx"},
+  {username:"domino", password:"Do3Wn67Rt"},
+  {username:"duke", password:"Du9Kx25Mv"},
+  {username:"empire", password:"Em5Qp84Ln"},
+  {username:"explorer", password:"Ex2Vz39Kt"},
+  {username:"fighter", password:"Fi8Lm71Qw"},
+  {username:"galaxy", password:"Ga4Tk26Xp"},
+  {username:"gladiator", password:"Gl7Wp95Mn"},
+  {username:"gravity", password:"Gr1Nx53Lq"},
+  {username:"hawk", password:"Ha9Kz42Rt"},
+  {username:"horizon", password:"Ho5Vm87Xp"},
+  {username:"icefire", password:"Ic3Lp16Qn"},
+  {username:"impact", password:"Im8Wr74Kt"},
+  {username:"ironman", password:"Ir2Xq95Mv"},
+  {username:"jetstar", password:"Je6Nk38Lp"},
+  {username:"kingston", password:"Ki1Vp72Qw"},
+  {username:"lightning", password:"Li9Tm45Rx"},
+  {username:"majestic", password:"Ma4Kp83Ln"},
+  {username:"monster", password:"Mo7Wz21Qt"},
+  {username:"neptune", password:"Ne3Lx96Mv"},
+  {username:"ninja", password:"Ni8Qr54Kp"},
+  {username:"orbit", password:"Or2Vp73Ln"},
+  {username:"patriot", password:"Pa6Tk18Qw"},
+  {username:"pioneer", password:"Pi1Xm85Rt"},
+  {username:"predator", password:"Pr9Lq47Kv"},
+  {username:"proton", password:"Pt4Wn62Mx"},
+  {username:"rapid", password:"Ra7Kx93Lp"},
+  {username:"samurai", password:"Sa3Vp25Qn"},
+  {username:"sniper", password:"Sn8Tm71Rw"},
+  {username:"solaris", password:"So2Qk84Mv"},
+  {username:"spartan", password:"Sp6Ln39Xt"},
+  {username:"striker", password:"St1Wr57Kp"},
+  {username:"summit", password:"Su9Xp26Lm"},
+  {username:"taurus", password:"Ta5Vz91Qw"},
+  {username:"tempest", password:"Te3Kp48Rt"},
+  {username:"trident", password:"Tr8Wm72Ln"},
+  {username:"valiant", password:"Va2Nx35Qk"},
+  {username:"voyager", password:"Vo6Lp97Mx"},
+  {username:"wildfire", password:"Wi1Tk64Rv"},
+  {username:"zenith", password:"Ze9Qx28Lp"}
+];
+
+const allSets = {
+  1: {
+    name: 'Set 1',
+    icon: '🇮🇳',
+    topic: 'ভারতের জনসংখ্যা বণ্টন ও জনঘনত্ব',
+    questions: [
+      {q: 'নগরায়ণের ফলে কোনো অঞ্চলের জনঘনত্বের কী পরিবর্তন ঘটে?', opts: ['জনঘনত্ব হ্রাস পায়', 'জনঘনত্ব ক্রমশ বাড়ে', 'জনঘনত্ব একই থাকে', 'কোনো প্রভাব পড়ে না'], ans: 1, exp: 'নগরায়ণ ঘটলে জীবনধারণের সুযোগসুবিধার কারণে জনঘনত্ব ক্রমশ বৃদ্ধি পায়।'},
+      {q: 'ভারতের কোন শহরগুলিতে জনঘনত্ব প্রতি বর্গকিলোমিটারে ৬,০০০ জনের বেশি?', opts: ['লখনউ, কানপুর, আগ্রা', 'মুম্বাই, দিল্লি, কলকাতা, চেন্নাই, হায়দ্রাবাদ', 'পুনে, নাগপুর, সোলাপুর', 'শিলিগুড়ি, দার্জিলিং, গ্যাংটক'], ans: 1, exp: 'মুম্বাই, দিল্লি, কলকাতা, চেন্নাই, হায়দ্রাবাদ প্রভৃতি নগরে জনঘনত্ব প্রতি বর্গকিমিতে ৬,০০০ জনের বেশি।'},
+      {q: 'পশ্চিমবঙ্গের শান্তিনিকেতনে কী কারণে জনবসতি ও জনঘনত্ব বৃদ্ধি পেয়েছে?', opts: ['খনিজ সম্পদের প্রাচুর্য', 'শিক্ষাকেন্দ্রের উপস্থিতি', 'প্রশাসনিক নিরাপত্তা', 'কৃষিকাজের সুবিধা'], ans: 1, exp: 'শান্তিনিকেতনে শিক্ষায়তনকে কেন্দ্র করে প্রচুর জনবসতি গড়ে উঠেছে।'},
+      {q: 'ভারতের পুরী, হরিদ্বার ও বারাণসীতে জনবসতি গড়ে ওঠার প্রধান কারণ কী?', opts: ['পর্যটন ও ধর্মীয় স্থান', 'শিল্পাঞ্চল', 'বন্দর এলাকা', 'খনিজ উত্তোলন'], ans: 0, exp: 'ভারতের বিভিন্ন ধর্মীয় স্থানকে কেন্দ্র করে জনবসতি গড়ে ওঠে।'},
+      {q: '১৯৪৭ সালের দেশভাগের পর ভারতের কোন রাজ্যগুলিতে জনসংখ্যা অস্বাভাবিকভাবে বাড়ে?', opts: ['কেরালা ও তামিলনাড়ু', 'মধ্যপ্রদেশ ও মহারাষ্ট্র', 'পাঞ্জাব, পশ্চিমবঙ্গ, অসম, ত্রিপুরা', 'গুজরাত ও রাজস্থান'], ans: 2, exp: 'দেশভাগের সময় পাকিস্তান থেকে শরণার্থী আসায় এই রাজ্যগুলিতে জনসংখ্যা বাড়ে।'},
+      {q: 'ভারতের ভূপ্রকৃতি জনসংখ্যার বণ্টনের ওপর কীরূপ প্রভাব ফেলে?', opts: ['দুর্গমের কারণে সিকিমে জনবসতি অত্যন্ত কম হয়', 'সমভূমিতে মানুষ বাস করতে পারে না', 'পর্বতে সবচেয়ে বেশি মানুষ বাস করে', 'ভূপ্রকৃতি কোনো প্রভাব ফেলে না'], ans: 0, exp: 'দুর্গম পার্বত্য অঞ্চল হওয়ায় সিকিমে বসতি খুবই কম।'},
+      {q: 'গড় জনঘনত্বের তারতম্য অনুসারে ভারতকে কয়টি অঞ্চলে ভাগ করা যায়?', opts: ['৩টি', '৪টি', '৫টি', '৭টি'], ans: 2, exp: 'ভারতকে পাঁচটি জনঘনত্ব অঞ্চলে ভাগ করা যায়।'},
+      {q: 'ভারতের \'অত্যধিক জনঘনত্ব অঞ্চল\'-এ প্রতি বর্গকিলোমিটারে কতজন বাস করে?', opts: ['৪০০ জনের বেশি', '৬০০ জনের বেশি', '৮০০ জনের বেশি', '১০০০ জনের বেশি'], ans: 2, exp: 'অত্যধিক জনঘনত্ব অঞ্চলে জনঘনত্ব প্রতি বর্গকিমিতে ৮০০ জনের বেশি হয়।'},
+      {q: '২০১১ সালের আদমশুমারি অনুযায়ী ভারতের সর্বাধিক জনঘনত্বযুক্ত রাজ্য কোনটি?', opts: ['পশ্চিমবঙ্গ', 'কেরালা', 'উত্তরপ্রদেশ', 'বিহার'], ans: 3, exp: '২০১১ সালের জনগণনা অনুযায়ী বিহার সর্বাধিক জনঘনত্বযুক্ত রাজ্য।'},
+      {q: '২০১১ সালের জনগণনা অনুসারে ভারতের সর্বাধিক জনবহুল রাজ্য কোনটি?', opts: ['সিকিম', 'বিহার', 'উত্তরপ্রদেশ', 'মহারাষ্ট্র'], ans: 2, exp: 'উত্তরপ্রদেশ ভারতের সর্বাধিক জনবহুল রাজ্য।'},
+      {q: 'ভারতের সর্বাধিক জনবহুল শহর বা মহানগর কোনটি?', opts: ['হায়দরাবাদ', 'কলকাতা', 'চেন্নাই', 'মুম্বাই'], ans: 3, exp: 'মুম্বাই ভারতের সর্বাধিক জনবহুল শহর।'},
+      {q: '২০১১ সালের আদমশুমারি অনুযায়ী ভারতের চারটি সর্বাধিক জনবহুল রাজ্য কী কী?', opts: ['উত্তরপ্রদেশ, মধ্যপ্রদেশ, বিহার, গুজরাট', 'উত্তরপ্রদেশ, মহারাষ্ট্র, বিহার, পশ্চিমবঙ্গ', 'উত্তরপ্রদেশ, কর্ণাটক, বিহার, গুজরাট', 'কর্ণাটক, মহারাষ্ট্র, বিহার, পশ্চিমবঙ্গ'], ans: 1, exp: 'উত্তরপ্রদেশ, মহারাষ্ট্র, বিহার এবং পশ্চিমবঙ্গ।'},
+      {q: 'কেরল রাজ্যে অত্যধিক জনঘনত্ব দেখা যাওয়ার অন্যতম কারণ কী?', opts: ['শিল্পায়ন', 'খনিজ উত্তোলন', 'উপকূলবর্তী পলি অঞ্চলে উন্নত কৃষিকাজ', 'পর্যটন'], ans: 2, exp: 'কেরলের উপকূলবর্তী পলি অঞ্চলে উর্বর মাটির কারণে কৃষিকাজ ভালো হয়।'},
+      {q: 'রাজস্থানে জনঘনত্ব অত্যন্ত কম হওয়ার প্রধান কারণ কোনটি?', opts: ['প্রচুর বনভূমি', 'প্রতিকূল পরিবেশ বা চরম জলবায়ু', 'জমির অভাব', 'শিল্প কারখানার অভাব'], ans: 1, exp: 'থর মরুভূমি অঞ্চলে চরম জলবায়ু ও জলের অভাবে জনঘনত্ব কম।'},
+      {q: 'ভারতের জনগণনা আয়োগের সংজ্ঞা অনুযায়ী, কোনো এলাকার ন্যূনতম জনসংখ্যা কত হলে তা শহর হিসেবে গণ্য হবে?', opts: ['১,০০০ জন', '৫,০০০ জন', '১০,০০০ জন', '১,০০,০০০ জন'], ans: 1, exp: 'ন্যূনতম ৫,০০০ জন হলে শহর হিসেবে গণ্য হবে।'}
+    ]
+  },
+  2: {
+    name: 'Set 2',
+    icon: '📊',
+    topic: 'জনসংখ্যার গঠন',
+    questions: [
+      {q: '২০১১ সালের জনগণনা অনুযায়ী ভারতে হিন্দু ধর্মাবলম্বী মানুষের শতকরা পরিমাণ কত?', opts: ['৭২.৫০%', '৭৯.৮০%', '৮৫.২০%', '৯৪.০৩%'], ans: 1, exp: 'হিন্দু ধর্মাবলম্বী মানুষের শতকরা পরিমাণ ৭৯.৮০%।'},
+      {q: '২০১১ সালের জনগণনা অনুযায়ী ভারতে ইসলাম ধর্মের মানুষের শতকরা হার কত?', opts: ['১০.১৫%', '১৪.২৩%', '১৮.৫০%', '২০.০০%'], ans: 1, exp: 'ইসলাম ধর্মের মানুষের শতকরা পরিমাণ ১৪.২৩%।'},
+      {q: 'ধর্মের ভিত্তিতে ভারতের জনসংখ্যার গঠনের ঊর্ধ্বক্রমটি কী?', opts: ['খ্রিস্টান -> শিখ -> ইসলাম -> হিন্দু', 'শিখ -> খ্রিস্টান -> ইসলাম -> হিন্দু', 'হিন্দু -> ইসলাম -> শিখ -> খ্রিস্টান', 'ইসলাম -> হিন্দু -> খ্রিস্টান -> শিখ'], ans: 1, exp: 'শিখ, খ্রিস্টান, ইসলাম, হিন্দু।'},
+      {q: 'ভারতের মোট জনসংখ্যার কত শতাংশ পুরুষ?', opts: ['৫০%', '৫১.৪৭%', '৪৮.৫৩%', '৫২%'], ans: 1, exp: '৫১.৪৭% পুরুষ।'},
+      {q: 'ভারতে লিঙ্গ অনুপাত কীভাবে নির্ণয় করা হয়?', opts: ['প্রতি ১০০ জন পুরুষে নারী', 'প্রতি ১০০০ জন নারীতে পুরুষ', 'প্রতি ১০০০ জন পুরুষে নারী', 'মোট জনসংখ্যা ও নারীর অনুপাত'], ans: 2, exp: 'প্রতি ১০০০ জন পুরুষে নারীর সংখ্যা।'},
+      {q: 'ভারতের জনসংখ্যার কত শতাংশ মানুষ গ্রামে বসবাস করে?', opts: ['৫০%', '৫৫.৫০%', '৬০.১৫%', '৬৮.৮৪%'], ans: 3, exp: '৬৮.৮৪% মানুষ গ্রামে বসবাস করে।'},
+      {q: 'কোন রাজ্যে গ্রামীণ জনসংখ্যা সবচেয়ে বেশি?', opts: ['বিহার', 'হিমাচল প্রদেশ', 'পশ্চিমবঙ্গ', 'অসম'], ans: 1, exp: 'হিমাচল প্রদেশে গ্রামীণ জনসংখ্যা সবচেয়ে বেশি (৮৯.৯৭%)।'},
+      {q: 'কোন রাজ্যে গ্রামীণ জনসংখ্যা সবচেয়ে কম?', opts: ['কেরল', 'গোয়া', 'মহারাষ্ট্র', 'মিজোরাম'], ans: 1, exp: 'গোয়ায় গ্রামীণ জনসংখ্যা সবচেয়ে কম (৩৭.৮৩%)।'},
+      {q: 'কেন্দ্রশাসিত অঞ্চলগুলির মধ্যে কোনটির গ্রামীণ জনসংখ্যা সবচেয়ে কম?', opts: ['চণ্ডীগড়', 'লাক্ষাদ্বীপ', 'পুদুচেরি', 'দিল্লি'], ans: 3, exp: 'দিল্লির গ্রামীণ জনসংখ্যা সবচেয়ে কম (২.৫%)।'},
+      {q: 'ভারতের মোট জনসংখ্যার কত শতাংশ ০-১৪ বছর বয়স শ্রেণির?', opts: ['২০.৫০%', '২৫.২০%', '৩০.৭৬%', '৪০.০০%'], ans: 2, exp: '৩০.৭৬%।'},
+      {q: 'কর্মক্ষম (১৫-৬০ বছর) জনসংখ্যার শতকরা হার কত?', opts: ['৫০%', '৬০.২৯%', '৬৫.১৫%', '৭০%'], ans: 1, exp: '৬০.২৯%।'},
+      {q: '৬০ বছরের বেশি বয়সি জনসংখ্যার শতকরা হার কত?', opts: ['৫.২০%', '৬.৫০%', '৮.৯৪%', '১২.০০%'], ans: 2, exp: '৮.৯৪%।'},
+      {q: 'ভারতের লিঙ্গানুপাত সম্পর্কে কোনটি সঠিক?', opts: ['সমস্ত রাজ্যে সমান', 'গড় অনুপাত প্রায় আদর্শের কাছাকাছি', 'নারীর সংখ্যা অনেক বেশি', 'শুধু শহরের জন্য মাপা হয়'], ans: 1, exp: 'গড় নারী-পুরুষ অনুপাত প্রায় আদর্শের কাছাকাছি।'},
+      {q: 'ভারতে নারী সাক্ষরতার হার কত?', opts: ['৬০%', '৬৫.৪৬%', '৭০%', '৭৫%'], ans: 1, exp: '৬৫.৪৬%।'},
+      {q: 'ভারতের গড় সাক্ষরতার হার কত?', opts: ['৬৫.৪৬%', '৭০.০৫%', '৭৪.০৪%', '৮০.২০%'], ans: 2, exp: '৭৪.০৪%।'}
+    ]
+  },
+  3: {
+    name: 'Set 3',
+    icon: '👥',
+    topic: 'জাতিগত বিন্যাস ও সাক্ষরতা',
+    questions: [
+      {q: 'ভারতের প্রধান জাতিগোষ্ঠী কোনটি?', opts: ['দ্রাবিড় জাতি', 'ইন্দো-ইউরোপীয় জাতি', 'মঙ্গোলয়েড জাতি', 'অস্ট্রিক জাতি'], ans: 1, exp: 'ইন্দো-ইউরোপীয় জাতি (৭০.১৬%)।'},
+      {q: 'ইন্দো-ইউরোপীয় জাতিগোষ্ঠীর মধ্যে কোন সম্প্রদায়ের সংখ্যা সর্বাধিক?', opts: ['মারাঠি', 'গুজরাতি', 'বাঙালি', 'ইন্দো-আর্য সম্প্রদায়'], ans: 3, exp: 'ইন্দো-আর্য সম্প্রদায়।'},
+      {q: 'ইন্দো-আর্য সম্প্রদায়ের মধ্যে কোন ভাষাভাষীর হার সবচেয়ে বেশি?', opts: ['হিন্দুস্থানি', 'বাঙালি', 'মারাঠি', 'পাঞ্জাবি'], ans: 0, exp: 'হিন্দুস্থানি (৩৮.৩৭%)।'},
+      {q: 'মারাঠি ভাষাভাষীর শতকরা হার কত?', opts: ['৪.৪৯%', '৬.৪৪%', '৬.৯২%', '৭.৯১%'], ans: 2, exp: '৬.৯২%।'},
+      {q: 'ভারতের সর্বাধিক সাক্ষর রাজ্য কোনটি?', opts: ['মিজোরাম', 'গোয়া', 'কেরল', 'ত্রিপুরা'], ans: 2, exp: 'কেরল (৯৩.৯১%)।'},
+      {q: 'কেরলে সর্বাধিক সাক্ষরতার কারণ কী?', opts: ['শুধু পুরুষদের পড়ানো হয়', 'নারী ও পুরুষ উভয়েরই সাক্ষরতা সবচেয়ে বেশি', 'অনেক বিদেশি বসবাস করে', 'জনসংখ্যা খুব কম'], ans: 1, exp: 'নারী ও পুরুষ উভয়েরই সাক্ষরতা সবচেয়ে বেশি।'},
+      {q: 'ভারতের সর্বনিম্ন সাক্ষর রাজ্য কোনটি?', opts: ['রাজস্থান', 'উত্তরপ্রদেশ', 'ঝাড়খণ্ড', 'বিহার'], ans: 3, exp: 'বিহার (৬৩.৮২%)।'},
+      {q: 'পশ্চিমবঙ্গের সাক্ষরতার হার কত?', opts: ['৫০.৫০%', '৭৪.০৪%', '৭৭.০৮%', '৮০.২০%'], ans: 2, exp: '৭৭.০৮%।'},
+      {q: 'ভারতে স্থূল জন্মহার প্রতি হাজারে কত?', opts: ['১৫.৫', '১৮.০', '২১.৮', '২৫.৪'], ans: 2, exp: '২১.৮।'},
+      {q: 'ভারতে মোট প্রজনন হার (TFR) কত?', opts: ['১.৮', '২.১', '২.৫', '৩.০'], ans: 1, exp: '২.১।'},
+      {q: 'জন্মকালীন গড় প্রত্যাশিত আয়ু কত বছর?', opts: ['৬০.৫', '৬৫.৮', '৬৭.৫', '৬৯.৩'], ans: 2, exp: '৬৭.৫ বছর।'},
+      {q: 'গড় মৃত্যুহার প্রতি হাজারে কত?', opts: ['৫.৫', '৭.১', '৯.০', '১০.৫'], ans: 1, exp: '৭.১।'},
+      {q: 'সংবিধানে কতগুলি ভাষাকে স্বীকৃতি দেওয়া হয়েছে?', opts: ['২০টি', '২২টি', '২৫টি', '২৮টি'], ans: 1, exp: '২২টি।'},
+      {q: 'সরকারি ভাষা কী কী?', opts: ['শুধু হিন্দি', 'হিন্দি ও ইংরেজি', 'হিন্দি ও বাংলা', 'ইংরেজি'], ans: 1, exp: 'হিন্দি ও ইংরেজি।'},
+      {q: 'বাঙালি ভাষাভাষীর শতকরা হার কত?', opts: ['৫.৯১%', '৬.৯১%', '৭.৯১%', '৮.৯১%'], ans: 2, exp: '৭.৯১%।'}
+    ]
+  },
+  4: {
+    name: 'Set 4',
+    icon: '📈',
+    topic: 'বিবিধ সূচক',
+    questions: [
+      {q: '১৯১১ থেকে ১৯২১ সালে জনসংখ্যা বৃদ্ধির গতিপ্রকৃতি কেমন ছিল?', opts: ['ধনাত্মক', 'অপরিবর্তন', 'ঋণাত্মক', 'আকস্মিক'], ans: 2, exp: 'ঋণাত্মক প্রকৃতির।'},
+      {q: 'কোন রাজ্যে পুরুষ ও নারী সাক্ষরতা উভয়ই সর্বাধিক?', opts: ['গোয়া', 'মিজোরাম', 'কেরল', 'ত্রিপুরা'], ans: 2, exp: 'কেরল।'},
+      {q: 'কোন কেন্দ্রশাসিত অঞ্চলে লিঙ্গ অনুপাত সর্বাধিক?', opts: ['দিল্লি', 'লাক্ষাদ্বীপ', 'চণ্ডীগড়', 'পুদুচেরি'], ans: 3, exp: 'পুদুচেরি (১০৩৭)।'},
+      {q: 'সর্বনিম্ন জনঘনত্বযুক্ত রাজ্য কোনটি?', opts: ['মিজোরাম', 'অরুণাচল প্রদেশ', 'সিকিম', 'জম্মু ও কাশ্মীর'], ans: 1, exp: 'অরুণাচল প্রদেশ (১৭ জন/বর্গকিমি)।'},
+      {q: 'তামিলনাড়ু কোন জনঘনত্ব অঞ্চলের অন্তর্গত?', opts: ['অত্যধিক', 'অধিক', 'মধ্যম', 'স্বল্প'], ans: 1, exp: 'অধিক জনঘনত্ব অঞ্চল (৪০১-৮০০)।'},
+      {q: 'গড় নির্ভরশীলতা অনুপাত কত?', opts: ['৪০.৫%', '৫০.৯%', '৬০.২%', '৭০.০%'], ans: 1, exp: '৫০.৯%।'},
+      {q: 'কোন অঞ্চলে অতি-স্বল্প জনঘনত্ব দেখা যায়?', opts: ['আন্দামান ও নিকোবর', 'দিল্লি', 'কেরালা', 'পাঞ্জাব'], ans: 0, exp: 'আন্দামান ও নিকোবর দ্বীপপুঞ্জ।'},
+      {q: 'কোন রাজ্যে গ্রামীণ জনসংখ্যার হার সবচেয়ে কম?', opts: ['হিমাচল প্রদেশ', 'বিহার', 'গোয়া', 'মহারাষ্ট্র'], ans: 2, exp: 'গোয়া (৩৭.৮৩%)।'},
+      {q: 'লাক্ষাদ্বীপের সাক্ষরতার হার কত?', opts: ['৮২.২৮%', '৮৭.২২%', '৯২.২৮%', '৯৭.২৮%'], ans: 2, exp: '৯২.২৮%।'},
+      {q: 'নারী সাক্ষরতার হার কত?', opts: ['৭৪.০৪%', '৬৫.৪৬%', '৮২.১৪%', '৫০.২০%'], ans: 1, exp: '৬৫.৪৬%।'},
+      {q: 'পুরুষ সাক্ষরতার হার কত?', opts: ['৭৪.০৪%', '৬৫.৪৬%', '৮২.১৪%', '৯০.২০%'], ans: 2, exp: '৮২.১৪%।'},
+      {q: 'ভারতের প্রধান জাতিগোষ্ঠী কোনটি?', opts: ['দ্রাবিড়ীয়', 'ইন্দো-ইউরোপীয়', 'অস্ট্রো-এশিয়া', 'মঙ্গোলয়েড'], ans: 1, exp: 'ইন্দো-ইউরোপীয় জাতি।'},
+      {q: 'দেশভাগের পর কোন রাজ্যগুলিতে জনসংখ্যা বাড়ে?', opts: ['কেরালা', 'মধ্যপ্রদেশ', 'পাঞ্জাব, পশ্চিমবঙ্গ, অসম, ত্রিপুরা', 'গুজরাত'], ans: 2, exp: 'পাঞ্জাব, পশ্চিমবঙ্গ, অসম, ত্রিপুরা।'},
+      {q: 'ভারতের মোট জনসংখ্যার কত শতাংশ গ্রামে বাস করে?', opts: ['৬৮.৮৪%', '৫০%', '৭২.২০%', '৬০.১৫%'], ans: 0, exp: '৬৮.৮৪%।'},
+      {q: 'সংবিধানে অষ্টম তফসিলে কতগুলি ভাষা স্বীকৃত?', opts: ['১৫', '১৮', '২০', '২২'], ans: 3, exp: '২২টি।'}
+    ]
+  }
+};
+
+const LABELS = ['ক', 'খ', 'গ', 'ঘ'];
+let currentSetId = 1;
+let cur = 0, score = 0, wrong = 0, answered = false, timerInterval, timeLeft = 10 * 60;
+let userAnswers = [];
+let isLoggedIn = false;
+let currentUser = null;
+
+// ============================================================
+//  🔑 localStorage Functions - Attempt Count Save/Load
+// ============================================================
+
+// localStorage থেকে সব attempts load করা
+function loadAllAttempts() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      return JSON.parse(stored);
+    }
+  } catch (e) {
+    console.error('Error loading attempts:', e);
+  }
+  return {}; // { "username": { "1": 3, "2": 5, ... }, ... }
+}
+
+// localStorage-এ সব attempts save করা
+function saveAllAttempts(allAttempts) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(allAttempts));
+  } catch (e) {
+    console.error('Error saving attempts:', e);
+  }
+}
+
+// নির্দিষ্ট user-এর নির্দিষ্ট set-এর attempt count পাওয়া
+function getAttemptCount(username, setId) {
+  const allAttempts = loadAllAttempts();
+  if (allAttempts[username] && allAttempts[username][setId] !== undefined) {
+    return allAttempts[username][setId];
+  }
+  return 0;
+}
+
+// নির্দিষ্ট user-এর নির্দিষ্ট set-এর attempt count বাড়ানো
+function incrementAttempt(username, setId) {
+  const allAttempts = loadAllAttempts();
+  if (!allAttempts[username]) {
+    allAttempts[username] = {};
+  }
+  if (allAttempts[username][setId] === undefined) {
+    allAttempts[username][setId] = 0;
+  }
+  allAttempts[username][setId] += 1;
+  saveAllAttempts(allAttempts);
+  return allAttempts[username][setId];
+}
+
+// ============================================================
+//  Hub Page Build (Attempt count সহ)
+// ============================================================
+function buildHub() {
+  const grid = document.getElementById('setGrid');
+  grid.innerHTML = '';
+  
+  for (let i = 1; i <= TOTAL_SETS; i++) {
+    const set = allSets[i];
+    const card = document.createElement('div');
+    card.className = 'set-card';
+    
+    // Attempt count বের করা (যদি user login করা থাকে)
+    let attemptBadgeHTML = '';
+    if (currentUser) {
+      const attempts = getAttemptCount(currentUser.username, i);
+      if (attempts > 0) {
+        const badgeClass = attempts >= MAX_ATTEMPTS ? 'full' : '';
+        attemptBadgeHTML = `<div class="attempt-badge ${badgeClass}">${attempts}/${MAX_ATTEMPTS}</div>`;
+      }
+    }
+    
+    card.innerHTML = `
+      ${attemptBadgeHTML}
+      <div class="icon">${set.icon}</div>
+      <div class="set-num">${set.name}</div>
+      <div class="set-title">${set.topic}</div>
+      <div class="set-meta">
+        <span>১৫ প্রশ্ন</span>
+        <span>১০ মিনিট</span>
+      </div>
+    `;
+    card.onclick = () => selectSet(i);
+    grid.appendChild(card);
+  }
+}
+
+function showHub() {
+  document.getElementById('hubPage').classList.remove('hidden');
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('resultWrap').classList.remove('show');
+  document.getElementById('timerBox').classList.remove('danger');
+  clearInterval(timerInterval);
+  
+  buildHub(); // প্রতিবার hub দেখালে attempt count update হবে
+  
+  if (currentUser) {
+    document.getElementById('hubUserInfo').innerHTML = `👤 ${currentUser.username} — Test দিতে সেট সিলেক্ট করো।`;
+  } else {
+    document.getElementById('hubUserInfo').innerHTML = '';
+  }
+}
+
+function goToHub() {
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('resultWrap').classList.remove('show');
+  document.getElementById('hubPage').classList.remove('hidden');
+  document.getElementById('timerBox').classList.remove('danger');
+  clearInterval(timerInterval);
+  isLoggedIn = false;
+  currentUser = null;
+  showHub(); // Hub refresh হবে attempt count সহ
+}
+
+// ============================================================
+//  Set Select - Login করার আগে attempt check
+// ============================================================
+function selectSet(id) {
+  currentSetId = id;
+  const set = allSets[id];
+  
+  document.getElementById('loginSetName').textContent = `📚 ${set.name} — ${set.topic}`;
+  document.getElementById('loginOverlay').classList.add('active');
+  document.getElementById('loginUsername').value = '';
+  document.getElementById('loginPassword').value = '';
+  document.getElementById('loginError').style.display = 'none';
+  document.getElementById('limitInfo').style.display = 'none';
+  document.getElementById('loginBtn').disabled = false;
+  document.getElementById('loginUsername').focus();
+}
+
+// ============================================================
+//  Login Function - Attempt check সহ
+// ============================================================
+function doLoginFromSet() {
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value.trim();
+  const errorEl = document.getElementById('loginError');
+  const limitInfo = document.getElementById('limitInfo');
+  const loginBtn = document.getElementById('loginBtn');
+
+  if (!username || !password) {
+    errorEl.textContent = '❌ দয়া করে ইউজারনেম ও পাসওয়ার্ড দিন।';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  const user = userData.find(u => u.username === username && u.password === password);
+  
+  if (user) {
+    // 🔑 localStorage থেকে attempt count চেক
+    const setAttempts = getAttemptCount(username, currentSetId);
+    
+    if (setAttempts >= MAX_ATTEMPTS) {
+      limitInfo.style.display = 'block';
+      document.getElementById('limitMsg').textContent = 
+        `আপনি এই অ্যাকাউন্ট দিয়ে ${allSets[currentSetId].name} এর সর্বোচ্চ ${MAX_ATTEMPTS} বার Test দিয়েছেন। আর Test দেওয়া সম্ভব নয়।`;
+      errorEl.style.display = 'none';
+      loginBtn.disabled = true;
+      return;
+    }
+    
+    isLoggedIn = true;
+    currentUser = user;
+    errorEl.style.display = 'none';
+    limitInfo.style.display = 'none';
+    loginBtn.disabled = false;
+    document.getElementById('loginOverlay').classList.remove('active');
+    
+    startQuiz(currentSetId);
+  } else {
+    errorEl.textContent = '❌ ভুল ইউজারনেম বা পাসওয়ার্ড। আবার চেষ্টা করুন।';
+    errorEl.style.display = 'block';
+    limitInfo.style.display = 'none';
+  }
+}
+
+// ============================================================
+//  Start Quiz - Attempt count increment
+// ============================================================
+function startQuiz(setId) {
+  if (!isLoggedIn || !currentUser) return;
+  
+  // 🔑 localStorage থেকে attempt count চেক
+  const setAttempts = getAttemptCount(currentUser.username, setId);
+  
+  if (setAttempts >= MAX_ATTEMPTS) {
+    alert(`⚠️ আপনি এই সেটের সর্বোচ্চ ${MAX_ATTEMPTS} বার Test দিয়েছেন।`);
+    goToHub();
+    return;
+  }
+  
+  // 🔑 Attempt count বাড়ানো এবং localStorage-এ save
+  const newAttemptCount = incrementAttempt(currentUser.username, setId);
+  
+  cur = 0; score = 0; wrong = 0; answered = false;
+  timeLeft = 10 * 60; userAnswers = [];
+  
+  document.getElementById('hubPage').classList.add('hidden');
+  document.getElementById('resultWrap').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  document.getElementById('timerBox').classList.remove('danger');
+  
+  const set = allSets[setId];
+  document.getElementById('testSetLabel').textContent = set.name;
+  document.getElementById('testSetName').textContent = 'ভারতের ভূগোল';
+  document.getElementById('testTopic').textContent = set.topic;
+  
+  // Attempt count display
+  document.getElementById('attemptDisplay').textContent = `Attempt: ${newAttemptCount}/${MAX_ATTEMPTS}`;
+  
+  clearInterval(timerInterval);
+  timerInterval = setInterval(tick, 1000);
+  loadQ();
+}
+
+function tick() {
+  timeLeft--;
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  document.getElementById('timerDisplay').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+  if (timeLeft <= 60) document.getElementById('timerBox').classList.add('danger');
+  if (timeLeft <= 0) { clearInterval(timerInterval); showResult(); }
+}
+
+function loadQ() {
+  answered = false;
+  const set = allSets[currentSetId];
+  const q = set.questions[cur];
+  document.getElementById('qNum').textContent = 'প্রশ্ন ' + (cur + 1) + ' / ' + set.questions.length;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressFill').style.width = ((cur + 1) / set.questions.length * 100) + '%';
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = cur === set.questions.length - 1 ? 'ফলাফল দেখো' : 'পরবর্তী →';
+  document.getElementById('nextBtn').onclick = nextQ;
+  document.getElementById('explanation').classList.remove('show');
+  
+  const opts = document.getElementById('qOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = '<div class="opt-circle">' + LABELS[i] + '</div><div class="opt-text">' + o + '</div>';
+    btn.onclick = () => answer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const set = allSets[currentSetId];
+  const q = set.questions[cur];
+  userAnswers[cur] = i;
+  const btns = document.querySelectorAll('.opt');
+  btns.forEach(b => b.classList.add('disabled'));
+  btns[q.ans].classList.add('correct');
+  if (i !== q.ans) { btns[i].classList.add('wrong'); wrong++; }
+  else score++;
+  document.getElementById('scoreShow').textContent = 'সঠিক: ' + score + ' | ভুল: ' + wrong;
+  document.getElementById('explanationText').innerHTML = '<strong>ব্যাখ্যা:</strong> ' + q.exp;
+  document.getElementById('explanation').classList.add('show');
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQ() {
+  const set = allSets[currentSetId];
+  cur++;
+  if (cur >= set.questions.length) { clearInterval(timerInterval); showResult(); return; }
+  loadQ();
+}
+
+// ============================================================
+//  Show Result - Attempt info সহ
+// ============================================================
+function showResult() {
+  document.getElementById('testArea').classList.add('hidden');
+  const rw = document.getElementById('resultWrap');
+  rw.classList.add('show');
+  const set = allSets[currentSetId];
+  const pct = Math.round(score / set.questions.length * 100);
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('rbCorrect').textContent = score;
+  document.getElementById('rbWrong').textContent = wrong;
+  document.getElementById('rbPct').textContent = pct + '%';
+  
+  // 🔑 localStorage থেকে attempt count দেখানো
+  const currentAttempts = getAttemptCount(currentUser.username, currentSetId);
+  const remaining = MAX_ATTEMPTS - currentAttempts;
+  
+  document.getElementById('attemptInfo').innerHTML = 
+    `👤 ${currentUser.username} — ${set.name}: আপনি <strong>${currentAttempts}</strong> বার Test দিয়েছেন। বাকি আছে <strong>${remaining}</strong> বার Test দেওয়ার সুযোগ (সর্বোচ্চ ${MAX_ATTEMPTS} বার)`;
+  
+  // Retry button disable যদি max attempts হয়ে যায়
+  const retryBtn = document.getElementById('retryBtn');
+  if (currentAttempts >= MAX_ATTEMPTS) {
+    retryBtn.disabled = true;
+    retryBtn.textContent = 'সর্বোচ্চ Attempt শেষ';
+  } else {
+    retryBtn.disabled = false;
+    retryBtn.textContent = 'আবার চেষ্টা করো';
+  }
+  
+  const grades = [[90,'🌟','অসাধারণ!'],[70,'👍','খুব ভালো!'],[50,'📚','ভালো চেষ্টা!'],[0,'💪','চেষ্টা চালিয়ে যাও!']];
+  const g = grades.find(x => pct >= x[0]);
+  document.getElementById('resultIcon').textContent = g[1];
+  document.getElementById('resultGrade').textContent = g[2] + ' (' + set.topic + ')';
+}
+
+// ============================================================
+//  Retry Quiz - Attempt check সহ
+// ============================================================
+function retryQuiz() {
+  if (!currentUser) return;
+  
+  const setAttempts = getAttemptCount(currentUser.username, currentSetId);
+  
+  if (setAttempts >= MAX_ATTEMPTS) {
+    alert(`⚠️ আপনি এই সেটের সর্বোচ্চ ${MAX_ATTEMPTS} বার Test দিয়েছেন। আর Test দেওয়া সম্ভব নয়।`);
+    goToHub();
+    return;
+  }
+  
+  // নতুন attempt শুরু
+  startQuiz(currentSetId);
+}
+
+function showReview() {
+  document.getElementById('resultWrap').classList.remove('show');
+  document.getElementById('testArea').classList.remove('hidden');
+  cur = 0;
+  loadReview();
+}
+
+function loadReview() {
+  const set = allSets[currentSetId];
+  if (cur >= set.questions.length) {
+    document.getElementById('testArea').classList.add('hidden');
+    document.getElementById('resultWrap').classList.add('show');
+    return;
+  }
+  const q = set.questions[cur];
+  document.getElementById('qNum').textContent = 'Review — প্রশ্ন ' + (cur + 1) + ' / ' + set.questions.length;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressFill').style.width = ((cur + 1) / set.questions.length * 100) + '%';
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('nextBtn').textContent = cur === set.questions.length - 1 ? 'শেষ করো' : 'পরবর্তী →';
+  document.getElementById('nextBtn').onclick = () => { cur++; loadReview(); };
+  
+  const opts = document.getElementById('qOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt disabled';
+    if (i === q.ans) btn.classList.add('correct');
+    else if (userAnswers[cur] === i) btn.classList.add('wrong');
+    btn.innerHTML = '<div class="opt-circle">' + LABELS[i] + '</div><div class="opt-text">' + o + '</div>';
+    opts.appendChild(btn);
+  });
+  
+  document.getElementById('explanationText').innerHTML = '<strong>ব্যাখ্যা:</strong> ' + q.exp;
+  document.getElementById('explanation').classList.add('show');
+  document.getElementById('scoreShow').textContent = 'সবুজ = সঠিক উত্তর';
+}
+
+// ============================================================
+//  Initialize
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('loginPassword').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLoginFromSet();
+  });
+  document.getElementById('loginUsername').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLoginFromSet();
+  });
+  showHub();
+});
+</script>
+
+</body>
+</html>
